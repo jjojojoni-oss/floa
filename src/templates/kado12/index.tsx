@@ -48,7 +48,8 @@ type Phase = 'lid' | 'grid' | 'gold' | 'game' | 'tissue' | 'letter';
 type Style = 'pop' | 'shake' | 'ribbon' | 'flip' | 'gag';
 const STYLES: Style[] = ['pop', 'shake', 'gag', 'ribbon', 'flip', 'pop', 'shake', 'ribbon', 'flip', 'pop', 'shake'];
 
-type Box = { month: number; note: string; paper: Paper; gold: boolean };
+/** photo = foto milik kotak ini: foto ke-k untuk kotak ke-k (urut bulan yang terisi) */
+type Box = { month: number; note: string; paper: Paper; gold: boolean; photo?: string };
 
 /** kabel lampu hias: kurva kuadrat dalam satuan adegan (kanvas 780×1180) */
 const WIRE = { x0: -30, y0: 40, x1: 390, y1: 200, x2: 810, y2: 40 };
@@ -238,6 +239,12 @@ function Reveal({
 
       {showCard ? (
         <div className={s.rvCard} role="status">
+          {box.photo ? (
+            <span className={s.cardPhoto}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={box.photo} alt="" draggable={false} />
+            </span>
+          ) : null}
           <span className={s.cardMonth}>{t.months[box.month]}</span>
           <p className={cx(s.cardNote, box.note.length > 42 && s.long)}>{box.note}</p>
           <Sprite name={`kado12-oleh-${box.month + 1}`} className={s.cardKeep} />
@@ -307,21 +314,25 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
     const out: Box[] = [];
     data.notes.slice(0, 12).forEach((n, month) => {
       const note = (n ?? '').trim();
-      if (note) out.push({ month, note, paper: PAPERS[out.length % PAPERS.length], gold: false });
+      if (note) out.push({ month, note, paper: PAPERS[out.length % PAPERS.length], gold: false, photo: data.photos[out.length] || undefined });
     });
-    if (!out.length) out.push({ month: 11, note: t.emptyNote, paper: 'emas', gold: true });
+    if (!out.length) out.push({ month: 11, note: t.emptyNote, paper: 'emas', gold: true, photo: data.photos[0] || undefined });
     const last = out[out.length - 1];
     last.gold = true;
     last.paper = 'emas';
     return out;
-  }, [data.notes, t.emptyNote]);
+  }, [data.notes, data.photos, t.emptyNote]);
   const n = boxes.length;
   const regular = n - 1;
   const goldBox = boxes[n - 1];
   const title = data.title.trim() || fmt(t.goldFallback, { to });
 
-  /** foto digantung di kabel lampu (tidak terikat bulan); keterangannya ikut */
-  const pics = useMemo(() => data.photos.slice(0, 6).map((src, i) => ({ src, cap: (data.captions?.[i] ?? '').trim() })).filter((p) => p.src), [data.photos, data.captions]);
+  /** polaroid di kabel lampu = foto milik kotak-kotaknya; tiap polaroid menyala setelah kotaknya dibuka */
+  const pics = useMemo(() => {
+    const all = boxes.map((b, k) => ({ src: b.photo ?? '', cap: b.note, k })).filter((p) => p.src);
+    // kabelnya muat enam polaroid: kalau fotonya lebih banyak, diambil merata dari awal sampai akhir tahun
+    return all.length <= 6 ? all : Array.from({ length: 6 }, (_, i) => all[Math.round((i * (all.length - 1)) / 5)]);
+  }, [boxes]);
 
   /** tata letak kotak kecil di lantai kotak besar, dalam satuan adegan */
   const layout = useMemo(() => {
@@ -384,7 +395,8 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
   const openCount = opened.filter((v, k) => v && k < regular).length;
   const allRegular = openCount >= regular;
   const litBulbs = phase === 'lid' ? 0 : gold >= 4 || phase === 'game' || phase === 'tissue' || phase === 'letter' ? BULBS.length : Math.round((BULBS.length * openCount) / Math.max(1, n));
-  const litPics = gold >= 4 || phase === 'game' || phase === 'tissue' || phase === 'letter' ? pics.length : regular ? Math.floor((openCount * pics.length) / regular) : 0;
+  const allLit = gold >= 4 || phase === 'game' || phase === 'tissue' || phase === 'letter';
+  const picLit = (i: number) => allLit || !!opened[pics[i]?.k ?? -1];
 
   // keepsake & lukisan berikutnya disiapkan selagi tutup diangkat
   useEffect(() => {
@@ -393,11 +405,12 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
       const img = new Image();
       img.src = `/art/${nm}.webp`;
     });
-    pics.forEach((p) => {
+    boxes.forEach((b) => {
+      if (!b.photo) return;
       const img = new Image();
-      img.src = p.src;
+      img.src = b.photo;
     });
-  }, [boxes, pics]);
+  }, [boxes]);
 
   useEffect(() => {
     if (mode === 'preview' || gold !== 5) return;
@@ -620,7 +633,7 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
   /* ── foto di lampu hias ── */
   const tapPhoto = (i: number) => {
     if (view || gold) return;
-    if (i >= litPics) {
+    if (!picLit(i)) {
       setSay(t.sayDark);
       sfx.tug();
       setDarkTap(null);
@@ -674,7 +687,7 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
             <button
               key={`p${i}`}
               type="button"
-              className={cx(s.pol, i < litPics && s.lit, darkTap === i && s.nope)}
+              className={cx(s.pol, picLit(i) && s.lit, darkTap === i && s.nope)}
               style={{ left: u(p.x - 38), top: u(p.y - 8), '--r': `${rot}deg` } as CSSProperties}
               onClick={() => tapPhoto(i)}
               aria-label={fmt(t.photoLabel, { k: i + 1 })}
@@ -827,6 +840,12 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
           <Gift paper="emas" lid={gold >= 4 ? 'off' : 'on'} anim={gold === 4 ? s.op_pop : gold < 4 ? s.goldShake : undefined} className={s.gwGift} />
           {gold === 5 ? (
             <>
+              {goldBox.photo ? (
+                <span className={s.gPhoto} aria-hidden>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={goldBox.photo} alt="" draggable={false} />
+                </span>
+              ) : null}
               <div className={s.gCard} role="status">
                 <Sprite name="kado12-kartu" className={s.gCardArt} />
                 <div className={s.gCardBody}>

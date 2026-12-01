@@ -1,6 +1,20 @@
 import type { TemplateMeta } from '../types';
 
-const PHOTOS = ['/contoh/dua-cangkir.webp', '/contoh/hujan-jendela.webp', '/contoh/pantai-pasir.webp', '/contoh/sate-pinggir-jalan.webp', '/contoh/bioskop.webp', '/contoh/jakarta-malam.webp'];
+/** satu foto untuk tiap kotak, urut Januari sampai Desember */
+const PHOTOS = [
+  '/contoh/jakarta-malam.webp',
+  '/contoh/jalan-hujan-malam.webp',
+  '/contoh/piknik.webp',
+  '/contoh/masak-tungku.webp',
+  '/contoh/meja-belajar.webp',
+  '/contoh/kopi-dan-kue.webp',
+  '/contoh/pantai-pasir.webp',
+  '/contoh/bromo-senja.webp',
+  '/contoh/perpustakaan.webp',
+  '/contoh/bioskop.webp',
+  '/contoh/hujan-jendela.webp',
+  '/contoh/gandengan.webp',
+];
 
 export const meta: TemplateMeta = {
   id: 'kado12',
@@ -23,35 +37,35 @@ export const meta: TemplateMeta = {
     },
     {
       key: 'photos',
-      label: 'Foto-foto tahun ini (opsional)',
-      hint: 'Digantung jadi polaroid kecil di lampu hias, menyala satu per satu tiap kotak dibuka. Bisa diketuk untuk diperbesar.',
-      count: 6,
+      label: 'Foto tiap kotak (opsional)',
+      hint: 'Urut sesuai kotaknya: foto pertama untuk kotak pertama (bulan pertama yang kamu isi), foto kedua untuk kotak berikutnya, dan seterusnya. Fotonya muncul saat kotaknya dibuka, lalu ikut digantung di lampu hias.',
+      count: 12,
+      captions: false,
     },
     { key: 'title', label: 'Isi kotak terakhir: ucapan utama', hint: 'Muncul di kartu emas, bareng kembang api. Taruh kalimat paling penting di sini.', max: 40 },
     { key: 'message', label: 'Surat di dasar kotak', hint: 'Terselip di bawah kertas tisu, dibaca paling akhir.', max: 900, multiline: true },
   ],
   sample: {
-    to: 'Gendis',
+    to: 'Kayla',
     from: 'Bimo',
     title: 'Tahun depan, kita bareng lagi ya?',
     notes: [
       'Tahun baru pertama kita. Kamu ketiduran jam 23.58.',
       'Kehujanan di halte. Payungnya satu, kamu yang pegang.',
-      'Main layangan di lapangan. Benangnya kusut, kita juga.',
+      'Piknik sambil main layangan. Benangnya kusut, kita juga.',
       'Rendang pertamamu. Gosong dikit, tapi habis juga.',
       'Begadang bareng deadline-mu. Kopinya aku yang bikin.',
-      'Es campur pinggir jalan. Semua nangkanya kamu ambil.',
+      'Jajan mendoan di warung. Katanya satu, habisnya tujuh.',
       'Ke pantai. Kulitku belang, kamu ketawa seminggu.',
-      'Lomba makan kerupuk. Kamu kalah, tapi paling heboh.',
-      'Nemenin kamu di toko buku. Tiga jam, pulang bawa satu.',
+      'Naik ke Bromo. Kamu kedinginan, jaketku pindah tangan.',
+      'Nemenin kamu di perpustakaan. Tiga jam, aku yang ketiduran.',
       'Nonton film horor. Kamu yang ngajak, kamu yang teriak.',
       'Hujan tiap sore. Kita jadi hafal semua warung mi.',
       'Desember: kotak ini. Dan kamu, masih di sebelahku.',
     ],
     message:
-      'Dis, setahun ini nggak semuanya mulus. Ada bulan yang berat, ada bulan yang isinya cuma kerja dan capek. Tapi tiap aku ingat-ingat lagi, di semua bulan itu selalu ada kamu.\n\nJadi aku bungkus satu-satu. Kecil-kecil, karena yang paling berharga dari tahun ini memang hal-hal kecil: payung yang kita bagi, rendang yang gosong, ketawamu waktu aku belang.\n\nSelamat tahun baru, sayang. Makasih udah jadi bagian terbaik dari dua belas bulanku. Tahun depan, kita isi kotaknya bareng lagi, ya.',
+      'Kay, setahun ini nggak semuanya mulus. Ada bulan yang berat, ada bulan yang isinya cuma kerja dan capek. Tapi tiap aku ingat-ingat lagi, di semua bulan itu selalu ada kamu.\n\nJadi aku bungkus satu-satu. Kecil-kecil, karena yang paling berharga dari tahun ini memang hal-hal kecil: payung yang kita bagi, rendang yang gosong, ketawamu waktu aku belang.\n\nSelamat tahun baru, sayang. Makasih udah jadi bagian terbaik dari dua belas bulanku. Tahun depan, kita isi kotaknya bareng lagi, ya.',
     photos: PHOTOS,
-    captions: ['Kafe langganan, meja dekat jendela.', 'Hujan bulan Februari.', 'Pantai, sebelum aku belang.', 'Sate jam sebelas malam.', 'Film horor itu. Kamu merem terus.', 'Malam tahun baru di kota.'],
   },
   i18n: {
     ms: {
@@ -66,7 +80,7 @@ export const meta: TemplateMeta = {
           hint: 'Baris 1 = Januari, baris 2 = Februari, dan seterusnya hingga baris 12 = Disember. Setiap baris jadi satu kotak kecil. Bulan tanpa cerita? Kosongkan sahaja barisnya (jangan dipadam), kotaknya tidak muncul. Bulan terakhir yang diisi jadi kotak emas.',
           placeholder: 'Satu detik kecil pada bulan ini',
         },
-        photos: { label: 'Foto-foto tahun ini (pilihan)', hint: 'Digantung jadi polaroid kecil pada lampu hiasan, menyala satu demi satu setiap kali kotak dibuka. Boleh diketik untuk dibesarkan.' },
+        photos: { label: 'Foto setiap kotak (pilihan)', hint: 'Ikut susunan kotak: foto pertama untuk kotak pertama (bulan pertama yang diisi), foto kedua untuk kotak seterusnya. Foto muncul apabila kotaknya dibuka, kemudian digantung pada lampu hiasan.' },
         title: { label: 'Isi kotak terakhir: ucapan utama', hint: 'Muncul pada kad emas, bersama bunga api. Letak ayat paling penting di sini.' },
         message: { label: 'Surat di dasar kotak', hint: 'Terselit di bawah kertas tisu, dibaca paling akhir.' },
       },
@@ -77,13 +91,13 @@ export const meta: TemplateMeta = {
         notes: [
           'Tahun baru pertama kita. Awak tertidur pukul 11.58.',
           'Terperangkap hujan di hentian bas. Payung satu, awak pegang.',
-          'Main layang-layang di padang. Talinya kusut, kita pun sama.',
+          'Berkelah sambil main layang-layang. Talinya kusut, kita pun.',
           'Rendang pertama awak. Hangit sikit, tapi licin juga.',
           'Berjaga dengan deadline awak. Kopinya saya yang bancuh.',
-          'ABC tepi jalan. Semua jagungnya awak ambil.',
+          'Minum petang di warung. Kata sekeping, habisnya tujuh.',
           'Ke pantai. Kulit saya belang, awak gelak seminggu.',
-          'Pertandingan makan keropok. Awak kalah, tapi paling kecoh.',
-          'Teman awak di kedai buku. Tiga jam, balik bawa satu.',
+          'Naik gunung tengok matahari terbit. Jaket saya awak pakai.',
+          'Teman awak di perpustakaan. Tiga jam, saya yang tertidur.',
           'Tonton cerita seram. Awak yang ajak, awak yang menjerit.',
           'Hujan setiap petang. Kita hafal semua kedai mi.',
           'Disember: kotak ini. Dan awak, masih di sebelah saya.',
@@ -91,7 +105,6 @@ export const meta: TemplateMeta = {
         message:
           'Dhia, setahun ini bukan semuanya mudah. Ada bulan yang berat, ada bulan yang isinya cuma kerja dan penat. Tapi setiap kali saya ingat semula, dalam semua bulan itu sentiasa ada awak.\n\nJadi saya bungkus satu-satu. Kecil-kecil, sebab yang paling berharga tahun ini memang perkara kecil: payung yang kita kongsi, rendang yang hangit, gelak awak bila kulit saya belang.\n\nSelamat tahun baru, sayang. Terima kasih sebab jadi bahagian terbaik dua belas bulan saya. Tahun depan, kita isi kotak ini sama-sama lagi, ya.',
         photos: PHOTOS,
-        captions: ['Kafe biasa, meja tepi tingkap.', 'Hujan bulan Februari.', 'Pantai, sebelum saya belang.', 'Sate pukul sebelas malam.', 'Cerita seram itu. Awak pejam mata saja.', 'Malam tahun baru di bandar.'],
       },
     },
     en: {
@@ -106,7 +119,7 @@ export const meta: TemplateMeta = {
           hint: 'Line 1 = January, line 2 = February, and so on up to line 12 = December. Each line becomes one little box. A month with no story? Just leave its line empty (do not delete it) and that box is skipped. The last filled month becomes the golden box.',
           placeholder: 'One small moment from this month',
         },
-        photos: { label: 'Photos from this year (optional)', hint: 'They hang as little polaroids on the string lights and light up one by one as boxes are opened. Tap one to enlarge it.' },
+        photos: { label: 'A photo for each box (optional)', hint: 'In box order: the first photo goes with the first box (the first month you filled in), the second with the next box, and so on. Each photo shows when its box is opened, then hangs on the string lights.' },
         title: { label: 'Inside the last box: your main wish', hint: 'It appears on the golden card, with fireworks. Put the line that matters most here.' },
         message: { label: 'The letter at the bottom of the box', hint: 'Tucked under the tissue paper, read last.' },
       },
@@ -117,13 +130,13 @@ export const meta: TemplateMeta = {
         notes: [
           'Our first New Year. You fell asleep at 11:58.',
           'Caught in the rain. One umbrella, and you held it.',
-          'Kite flying. The string got tangled, and so did we.',
+          'A picnic and a kite. The string got tangled. So did we.',
           'Your first roast. A bit burnt, still all gone.',
           'Up late with your deadline. I made the coffee.',
-          'Street-side shaved ice. You took all the mango.',
+          'Snacks at the corner stall. “Just one,” you said. Seven.',
           'The beach. My tan lines made you laugh for a week.',
-          'The pie-eating contest. You lost, loudly.',
-          'Three hours in a bookshop with you. We left with one book.',
+          'Sunrise on the mountain. You were cold. I lost my jacket.',
+          'Three hours in the library with you. I fell asleep.',
           'A horror film. Your idea, your screaming.',
           'Rain every evening. We learned every noodle shop.',
           'December: this box. And you, still next to me.',
@@ -131,7 +144,6 @@ export const meta: TemplateMeta = {
         message:
           'Poppy, not all of this year was easy. Some months were heavy, some were nothing but work and being tired. But every time I look back, you are there in all of them.\n\nSo I wrapped them up one by one. Small ones, because the best parts of this year really were the small things: the umbrella we shared, the burnt roast, the way you laughed at my tan lines.\n\nHappy New Year, love. Thank you for being the best part of my twelve months. Next year, let us fill the box together again.',
         photos: PHOTOS,
-        captions: ['Our usual café, window table.', 'February rain.', 'The beach, before the tan lines.', 'Late-night street food.', 'That horror film. Eyes shut the whole time.', 'New Year’s Eve in the city.'],
       },
     },
   },
