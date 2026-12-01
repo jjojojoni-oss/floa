@@ -9,6 +9,7 @@ import { meta as botol } from './botol/meta';
 import { meta as buket } from './buket/meta';
 import { meta as gacha } from './gacha/meta';
 import { meta as kotakmusik } from './kotakmusik/meta';
+import { meta as kado12 } from './kado12/meta';
 import { meta as lampion } from './lampion/meta';
 import { meta as lilin } from './lilin/meta';
 import { meta as mau } from './mau/meta';
@@ -28,7 +29,7 @@ import { meta as toples } from './toples/meta';
 import { meta as vinyl } from './vinyl/meta';
 
 /** Urutan di sini = urutan di katalog. Teks bawaannya Bahasa Indonesia; pakai localizeMeta untuk bahasa lain. */
-export const TEMPLATES: TemplateMeta[] = [buket, lilin, lampion, amplop, polaroid, mau, plester, toga, memories, bento, scrapbook, anniversary, vinyl, paspor, bioskop, toples, gacha, botol, photobox, pintu, mesintik, petaharta, bolakaca, rumah, rekap];
+export const TEMPLATES: TemplateMeta[] = [buket, lilin, lampion, amplop, polaroid, mau, plester, toga, memories, bento, scrapbook, anniversary, vinyl, paspor, bioskop, toples, gacha, botol, photobox, pintu, mesintik, petaharta, bolakaca, rumah, rekap, kado12];
 
 /** Template yang sudah tidak dijual: tidak tampil di katalog, sitemap, atau halaman statis, tetapi kado (dan draf)
  *  yang sudah dibuat dengannya tetap bisa dibuka lewat getTemplate. */

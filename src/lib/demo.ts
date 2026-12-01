@@ -144,6 +144,11 @@ const DEMO: Record<string, DemoExtra> = {
     password: '3112',
     hint: { id: 'Tanggal terakhir tahun ini (DDMM)', ms: 'Tarikh terakhir tahun ini (DDMM)', en: 'The last day of the year (DDMM)' },
   },
+  kado12: {
+    song: { id: '3AJwUDP919kvQ9QcozQPxg', title: 'Yellow', artist: 'Coldplay' },
+    password: { id: 'desember', ms: 'disember', en: 'december' },
+    hint: { id: 'Bulan kotak terakhir', ms: 'Bulan kotak terakhir', en: 'The month of the last box' },
+  },
 };
 
 export type DemoLock = { password: string; hint: string; shape: string | null };

@@ -45,6 +45,7 @@ const PLAYERS: Record<string, ComponentType<TemplateProps>> = {
   bolakaca: dynamic(() => import('./bolakaca'), { ssr: false, loading: Loading }),
   rumah: dynamic(() => import('./rumah'), { ssr: false, loading: Loading }),
   rekap: dynamic(() => import('./rekap'), { ssr: false, loading: Loading }),
+  kado12: dynamic(() => import('./kado12'), { ssr: false, loading: Loading }),
 };
 
 /** Pemuat kode tiap template, untuk dipanaskan selagi kalimat pembuka tampil. */
@@ -75,6 +76,7 @@ const LOADERS: Record<string, () => Promise<unknown>> = {
   bolakaca: () => import('./bolakaca'),
   rumah: () => import('./rumah'),
   rekap: () => import('./rekap'),
+  kado12: () => import('./kado12'),
 };
 
 /**
