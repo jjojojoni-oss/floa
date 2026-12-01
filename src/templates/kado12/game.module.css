@@ -1,0 +1,191 @@
+/* Mini-game "Pita yang ngeyel": pita merah berwajah di atas kertas tisu merah muda.
+   Ukuran pita dalam em: kanvas simpul 260×300 = 11em lebar; simpul di (130,100) kanvasnya. */
+.field {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 50% at 50% 58%, rgba(255, 244, 230, 0.7), rgba(244, 222, 200, 0.92));
+  animation: fadeIn 0.5s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.bow {
+  position: absolute;
+  left: 50%;
+  top: 56cqh;
+  width: 20em;
+  height: 15em;
+  margin: -7.5em 0 0 -10em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bow:disabled {
+  cursor: default;
+}
+/* menyerah: pita mengecil ke atas, menjauh dari kartu menang, dan tidak lagi menangkap ketukan */
+.bow.free {
+  pointer-events: none;
+  top: 27cqh;
+  scale: 0.5;
+  transition: top 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), scale 0.6s ease;
+}
+.tissue {
+  position: absolute;
+  left: -1.5em;
+  right: -1.5em;
+  top: 3.6em;
+  height: 12em;
+  background: url('/art/kado12-tisu.webp') center / 100% 100% no-repeat;
+  border-radius: 1em;
+  rotate: -3deg;
+  filter: drop-shadow(0 0.6em 0.8em rgba(80, 30, 20, 0.25));
+}
+.knot {
+  position: absolute;
+  left: 4.5em;
+  top: 2em;
+  width: 11em;
+  height: 12.7em;
+  z-index: 3;
+  transform-origin: 50% 33%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.knotArt,
+.face {
+  position: absolute;
+}
+.knotArt {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* wajah di simpul (simpul ±50 satuan kanvas dari (130,100)) */
+.face {
+  left: 3.3em;
+  top: 2.05em;
+  width: 4.4em;
+  height: 4.4em;
+}
+.loop {
+  position: absolute;
+  top: 2.55em;
+  width: 8.46em;
+  height: 6.77em;
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.4s ease, translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), rotate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.loopR {
+  left: 10.66em;
+  transform-origin: 0.34em 3.38em;
+}
+.loopL {
+  left: 0.88em;
+  transform-origin: 8.12em 3.38em;
+}
+.loopArt {
+  width: 100%;
+  height: 100%;
+}
+.loopL .loopArt {
+  transform: scaleX(-1);
+}
+
+.in {
+  animation: dropIn 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-4em) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+.tied .knot {
+  animation: bob 1.6s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg) translateY(-0.2em); }
+}
+.loose .knot {
+  transform: scale(1.1, 0.88);
+}
+.loose .loopR {
+  translate: 2.4em 1.6em;
+  rotate: 48deg;
+}
+.loose .loopL {
+  translate: -2.4em 1.6em;
+  rotate: -48deg;
+}
+.retie .loopR,
+.retie .loopL {
+  transition-duration: 0.3s;
+}
+.retie .knot {
+  transform: scale(0.92, 1.08) rotate(-6deg);
+}
+.free .loopR {
+  translate: 5em 8em;
+  rotate: 120deg;
+  opacity: 0;
+}
+.free .loopL {
+  translate: -5em 8em;
+  rotate: -120deg;
+  opacity: 0;
+}
+.free .knot {
+  animation: hop 0.7s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) infinite alternate;
+}
+@keyframes hop {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-1em) rotate(5deg); }
+}
+
+/* celetukan setelah tiap tarikan: di bawah judul game, jauh dari pita */
+.bubble {
+  position: absolute;
+  left: 50%;
+  top: 4.4em;
+  z-index: 4;
+  width: max-content;
+  max-width: 15.4em;
+  translate: -50% 0;
+  padding: 0.5em 1em 0.56em;
+  border-radius: 1em;
+  text-align: center;
+  font-family: var(--font-hand, cursive);
+  font-size: 1.36em;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: #3b2a22;
+  background: #fffaf0;
+  box-shadow: 0 0.5em 1.1em -0.4em rgba(80, 30, 20, 0.5);
+  animation: fadeUp 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(0.6em) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in,
+  .tied .knot,
+  .free .knot {
+    animation: none;
+  }
+  .loop,
+  .knot {
+    transition-duration: 0.01s;
+  }
+}
