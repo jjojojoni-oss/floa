@@ -476,6 +476,26 @@
 .wiggle .slotGift {
   animation: wiggle 0.5s ease;
 }
+/* kotak emas diketuk sebelum waktunya: kotak yang belum dibuka melompat bergiliran ("buka aku dulu").
+   Dua nama supaya animasinya mulai ulang di tiap ketukan. */
+.slot.nudgeA .slotGift {
+  animation: nudgeA 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.slot.nudgeB .slotGift {
+  animation: nudgeB 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+@keyframes nudgeA {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-16%) rotate(-3deg); }
+  70% { transform: translateY(-3%) rotate(2deg); }
+}
+@keyframes nudgeB {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-16%) rotate(3deg); }
+  70% { transform: translateY(-3%) rotate(-2deg); }
+}
 @keyframes wiggle {
   20% { transform: rotate(-7deg); }
   45% { transform: rotate(6deg); }

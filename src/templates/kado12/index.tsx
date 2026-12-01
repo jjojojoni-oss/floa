@@ -358,6 +358,9 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
   const [burst, setBurst] = useState(0);
   const [zoom, setZoom] = useState<number | null>(null);
   const [darkTap, setDarkTap] = useState<number | null>(null);
+  /** kotak emas diketuk sebelum waktunya: berapa kali (untuk petunjuk yang jelas & jalan keluar), dan dorongan ke kotak lain */
+  const [lockTaps, setLockTaps] = useState(0);
+  const [nudge, setNudge] = useState(0);
 
   const phaseRef = useRef<Phase>('lid');
   const seq = useRef(0);
@@ -452,7 +455,16 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
     const b = boxes[k];
     if (b.gold) {
       if (!allRegular) {
-        setSay(t.sayLocked);
+        // Belum waktunya. Tulisan di kepala saja mudah terlewat (kesannya kotaknya rusak), jadi: petunjuk jelas di
+        // bawah + kotak lain ikut melompat. Dan tidak pernah buntu: ketukan ketiga membukanya sekarang juga.
+        const tries = lockTaps + 1;
+        setLockTaps(tries);
+        if (tries >= 3) {
+          setSay(t.sayGiveIn);
+          return startGold();
+        }
+        setSay(fmt(tries === 1 ? t.sayLocked : t.sayLocked2, { left: regular - openCount }));
+        setNudge((v) => v + 1);
         sfx.bonk();
         haptic(10);
         setWiggle(null);
@@ -461,6 +473,7 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
       }
       return startGold();
     }
+    setLockTaps(0);
     sfx.tap();
     haptic(10);
     if (opened[k]) return setView({ k, fresh: false, style: 'pop' });
@@ -724,7 +737,7 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
                   if (k === goldIdx) goldRef.current = el;
                 }}
                 type="button"
-                className={cx(s.slot, isOpen && s.slotOpen, isGold && s.slotGold, glow && s.glow, wiggle === k && s.wiggle)}
+                className={cx(s.slot, isOpen && s.slotOpen, isGold && s.slotGold, glow && s.glow, wiggle === k && s.wiggle, nudge > 0 && !isOpen && !isGold && (nudge % 2 ? s.nudgeA : s.nudgeB))}
                 style={{ left: u(L.x), top: u(L.y), width: u(L.w), height: u(L.h), zIndex: 3 + L.row, '--i': k } as CSSProperties}
                 disabled={phase !== 'grid' || !!view}
                 tabIndex={phase === 'grid' ? 0 : -1}
@@ -853,7 +866,11 @@ function Scene({ data, mode, onReplay }: TemplateProps & { onReplay: () => void 
       ) : null}
 
       {calm && phase === 'lid' && lid === 'on' ? <Hint key="hLid">{t.hintLid}</Hint> : null}
-      {calm && phase === 'grid' && openCount === 0 && regular > 0 ? <Hint key="hBox">{t.hintBox}</Hint> : null}
+      {calm && phase === 'grid' && !allRegular && lockTaps > 0 ? (
+        <Hint key={`hLock${lockTaps}`}>{fmt(lockTaps >= 2 ? t.hintLocked2 : t.hintLocked, { left: regular - openCount })}</Hint>
+      ) : calm && phase === 'grid' && openCount === 0 && regular > 0 ? (
+        <Hint key="hBox">{t.hintBox}</Hint>
+      ) : null}
       {calm && phase === 'grid' && allRegular ? <Hint key="hGold">{t.hintGold}</Hint> : null}
       {calm && phase === 'tissue' && tissue === 'on' ? <Hint key="hTissue">{t.hintTissue}</Hint> : null}
       {calm && phase === 'letter' ? <Hint key="hLetter">{t.hintLetter}</Hint> : null}
