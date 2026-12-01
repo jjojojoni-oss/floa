@@ -21,6 +21,7 @@ import KotakMusik from './kotakmusik/Cover';
 import Pintu from './pintu/Cover';
 import Mesintik from './mesintik/Cover';
 import Petaharta from './petaharta/Cover';
+import Rekap from './rekap/Cover';
 import Rumah from './rumah/Cover';
 import Toples from './toples/Cover';
 import Vinyl from './vinyl/Cover';
@@ -52,4 +53,5 @@ export const COVERS: Record<string, ComponentType> = {
   petaharta: Petaharta,
   bolakaca: Bolakaca,
   rumah: Rumah,
+  rekap: Rekap,
 };

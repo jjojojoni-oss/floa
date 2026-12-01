@@ -139,6 +139,11 @@ const DEMO: Record<string, DemoExtra> = {
     password: { id: 'pulang', ms: 'pulang', en: 'home' },
     hint: { id: 'Kalau capek, aku cuma mau … ke kamu', ms: 'Bila penat, saya cuma nak … pada awak', en: 'What you already are to me' },
   },
+  rekap: {
+    song: { id: '5Enpui55il1ZW0HgwRTSds', title: 'Kita Lewati Berdua', artist: 'Overnight' },
+    password: '3112',
+    hint: { id: 'Tanggal terakhir tahun ini (DDMM)', ms: 'Tarikh terakhir tahun ini (DDMM)', en: 'The last day of the year (DDMM)' },
+  },
 };
 
 export type DemoLock = { password: string; hint: string; shape: string | null };
