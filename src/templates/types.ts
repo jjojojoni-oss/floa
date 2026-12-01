@@ -60,7 +60,7 @@ export type TemplateProps = {
   mode: TemplateMode;
 };
 
-export type OccasionId = 'ultah' | 'anniv' | 'nembak' | 'maaf' | 'kangen' | 'sahabat' | 'ortu' | 'wisuda';
+export type OccasionId = 'ultah' | 'anniv' | 'nembak' | 'maaf' | 'kangen' | 'sahabat' | 'ortu' | 'wisuda' | 'akhirtahun';
 
 export type TextField = {
   key: 'to' | 'from' | 'title' | 'message';

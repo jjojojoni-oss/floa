@@ -42,6 +42,7 @@ const OCCASION_LABELS: Record<OccasionId, Record<Locale, string>> = {
   sahabat: { id: 'Sahabat', ms: 'Sahabat', en: 'Friends' },
   ortu: { id: 'Orang tua', ms: 'Ibu bapa', en: 'Parents' },
   wisuda: { id: 'Wisuda', ms: 'Konvokesyen', en: 'Graduation' },
+  akhirtahun: { id: 'Akhir tahun', ms: 'Hujung tahun', en: 'Year-end' },
 };
 
 export const OCCASION_IDS = Object.keys(OCCASION_LABELS) as OccasionId[];
