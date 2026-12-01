@@ -1,0 +1,145 @@
+/* Mini-game "Letuskan peletupnya!": si peletup konfeti berdiri di panggung kecil berlampu sorot. */
+.field {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* lapisan popper & balon kata tetap di bawah kartu menang milik kit */
+  isolation: isolate;
+}
+/* lingkar sorot di lantai */
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: 5.2em;
+  width: 15em;
+  height: 3.6em;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 228, 160, 0.55), rgba(255, 228, 160, 0.16) 60%, rgba(255, 228, 160, 0));
+  animation: fadeUp 0.6s both;
+}
+.popper {
+  position: absolute;
+  left: 50%;
+  bottom: 6.2em;
+  width: 11em;
+  margin-left: -5.5em;
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: popIn 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.popper::before {
+  content: '';
+  position: absolute;
+  inset: -1.2em;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(4em) rotate(-10deg); }
+  to { opacity: 1; transform: none; }
+}
+.body {
+  position: relative;
+  display: block;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 0.7em 0.8em rgba(4, 6, 20, 0.55));
+}
+.idle {
+  animation: sway 2.2s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { rotate: -3deg; }
+  50% { rotate: 3deg; }
+}
+.jolt {
+  animation: jolt 0.5s ease-out;
+}
+@keyframes jolt {
+  0% { transform: none; }
+  20% { transform: scale(1.08, 0.9) rotate(-6deg); }
+  45% { transform: scale(0.95, 1.06) rotate(5deg); }
+  70% { transform: rotate(-3deg); }
+  100% { transform: none; }
+}
+.popped .body {
+  animation: popped 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes popped {
+  0% { transform: scale(1.18, 0.8); }
+  35% { transform: translateY(-0.8em) scale(0.92, 1.12) rotate(-4deg); }
+  100% { transform: none; }
+}
+.art {
+  width: 100%;
+  height: auto;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* satu helai konfeti yang keluar dengan malu-malu */
+.single {
+  position: absolute;
+  left: 52%;
+  top: 2.6em;
+  width: 0.9em;
+  height: 0.45em;
+  border-radius: 0.1em;
+  background: #f2b84b;
+  animation: single 1.6s ease-out both;
+}
+@keyframes single {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  30% { transform: translate(0.6em, -2.6em) rotate(160deg); opacity: 1; }
+  100% { transform: translate(1.8em, 4em) rotate(520deg); opacity: 0; }
+}
+.bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 16.2em;
+  z-index: 3;
+  width: max-content;
+  max-width: 15em;
+  translate: -50% 0;
+  padding: 0.55em 1em 0.6em;
+  border-radius: 1em;
+  text-align: center;
+  font-family: var(--font-hand, cursive);
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: #2a2440;
+  background: #fffaf0;
+  box-shadow: 0 0.5em 1.1em -0.4em rgba(0, 0, 0, 0.6);
+  animation: fadeUp 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 0.9em;
+  height: 0.9em;
+  margin: -0.5em 0 0 -0.45em;
+  border-radius: 0.14em;
+  background: #fffaf0;
+  transform: rotate(45deg);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(0.6em) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idle,
+  .jolt,
+  .popped .body {
+    animation: none;
+  }
+}
